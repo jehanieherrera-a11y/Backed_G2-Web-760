@@ -9,7 +9,7 @@ obj/
 **/Config/firebase-credentials.json
 
 # Appsettings de desarrollo puede tener datos sensibles
-appsetings.Development.json
+appsettings.Development.json
 
 # Sistema Operativo 
 .DS_Store
