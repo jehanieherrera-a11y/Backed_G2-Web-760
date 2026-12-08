@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SIGEPP_G2")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5a56975d6f7e16f9ceeddbd79f3761581d070329")]
 [assembly: System.Reflection.AssemblyProductAttribute("SIGEPP_G2")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SIGEPP_G2")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
