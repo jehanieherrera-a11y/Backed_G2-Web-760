@@ -1,6 +1,6 @@
 ﻿using Google.Cloud.Firestore;
 
-namespace ProyectoQ4Backend760.Services;
+namespace SIGEPP_G2.Services;
 
 public class FirebaseService
 {
