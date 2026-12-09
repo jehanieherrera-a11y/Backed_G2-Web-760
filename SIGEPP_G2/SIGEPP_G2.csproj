@@ -14,7 +14,16 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Controllers\" />
+      <Folder Include="Controllers" />
+      <Folder Include="DTOs\" />
+      <Folder Include="Extensions\" />
+      <Folder Include="Infrastructure\" />
+      <Folder Include="Models\" />
+      <Folder Include="Settings\" />
     </ItemGroup>
-
+    <ItemGroup>
+        <None Update="Config\firebase-credentials.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
 </Project>
