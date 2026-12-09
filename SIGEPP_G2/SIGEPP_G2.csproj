@@ -7,6 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="FirebaseAdmin" Version="3.7.1" />
         <PackageReference Include="Google.Cloud.Firestore" Version="4.6.0" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.14" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.13" />
@@ -19,7 +20,6 @@
       <Folder Include="Extensions\" />
       <Folder Include="Infrastructure\" />
       <Folder Include="Models\" />
-      <Folder Include="Settings\" />
     </ItemGroup>
     <ItemGroup>
         <None Update="Config\firebase-credentials.json">
