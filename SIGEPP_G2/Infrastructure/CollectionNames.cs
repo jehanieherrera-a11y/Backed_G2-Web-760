@@ -15,7 +15,7 @@ public static class CollectionNames
         [typeof(LogEntry)] = AppConstants.Collections.LogEntries,
         [typeof(Career)] = AppConstants.Collections.Careers,
         [typeof(Notification)] = AppConstants.Collections.Notifications,
-    }
+    };
     public static string For<T>() =>
         Map.TryGetValue(typeof(T), out var name)
             ? name

@@ -13,7 +13,7 @@ public static class AppConstants
 
     public static class Collections
     {
-        public const string User = "User";
+        public const string Users = "Users";
         public const string Companies = "Companies";
         public const string Positions = "Positions";
         public const string Applications = "Applications";
