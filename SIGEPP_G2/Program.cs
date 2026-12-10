@@ -1,4 +1,7 @@
-using SIGEPP_G2.Services;
+using Scalar.AspNetCore;
+using SIGEPP_G2.Extensions;
+using SIGEPP_G2.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -7,16 +10,24 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+builder.Services.AddFirebase(builder.Configuration);
+builder.Services.AddRepositories();
+builder.Services.AddJwtAuthentication(builder.Configuration);
+builder.Services.AddCorsPolicy(builder.Configuration);
+
 //Singleton
-builder.Services.AddSingleton<FirebaseService>();
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
-
+app.UseCors(ServiceCollectionExtensions.CorsPolicyName);
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

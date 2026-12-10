@@ -15,10 +15,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Controllers" />
       <Folder Include="DTOs\" />
-      <Folder Include="Extensions\" />
-      <Folder Include="Infrastructure\" />
     </ItemGroup>
     <ItemGroup>
         <None Update="Config\firebase-credentials.json">
