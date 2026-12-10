@@ -2,7 +2,7 @@ using Google.Cloud.Firestore;
 
 namespace SIGEPP_G2.Models;
 
-[Firestoredata]
+[FirestoreData]
 public class Career
 {
   [FirestoreDocumentId] public string Id { get; set; } = string.Empty;
