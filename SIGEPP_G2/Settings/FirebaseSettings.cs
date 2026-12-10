@@ -8,4 +8,9 @@ public class FirebaseSettings
     public string CredentialsPath { get; set; } = "Config/firebase-credentials.json";
     public string StorageBucket { get; set; } = string.Empty;
     public string WebApiKey { get; set; } = string.Empty;
+    
+    public string GetFullCredentialsPath() =>
+        Path.IsPathRooted(CredentialsPath)
+            ? CredentialsPath
+            : Path.Combine(AppContext.BaseDirectory, CredentialsPath);
 }
