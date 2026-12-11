@@ -10,7 +10,7 @@ using SIGEPP_G2.Settings;
 
 namespace SIGEPP_G2.Extensions;
 
-public class ServiceCollectionExtensions
+public static class ServiceCollectionExtensions
 {
     public const string CorsPolicyName = "SigeppCors";
     

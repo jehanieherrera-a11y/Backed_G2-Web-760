@@ -13,10 +13,6 @@
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.13" />
         <PackageReference Include="Scalar.AspNetCore" Version="2.19.0" />
     </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="DTOs\" />
-    </ItemGroup>
     <ItemGroup>
         <None Update="Config\firebase-credentials.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
