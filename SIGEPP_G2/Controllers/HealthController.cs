@@ -1,10 +1,6 @@
-using Google.Cloud.Firestore.V1;
-using Google.Protobuf.WellKnownTypes;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.VisualBasic;
-using SIGEPP_G2.Constants;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using SIGEPP_G2.Constants;
 using SIGEPP_G2.Services;
 
 namespace SIGEPP_G2.Controllers;
