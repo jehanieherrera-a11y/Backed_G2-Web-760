@@ -11,7 +11,7 @@ public static class AppClaims
     public const string CompanyId = "companyid";
 }
 
-public class ClaimsPrincipalExtensions
+public static class ClaimsPrincipalExtensions
 {
     public static string GetuserId(this ClaimsPrincipal user) => 
         user.FindFirstValue(AppClaims.UserId)

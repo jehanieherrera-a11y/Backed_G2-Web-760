@@ -1,22 +1,31 @@
 ﻿using Google.Cloud.Firestore;
+using Microsoft.Extensions.Options;
+using SIGEPP_G2.Settings;
 
 namespace SIGEPP_G2.Services;
 
 public class FirebaseService
 {
-    private readonly FirestoreDb _firestoreDb;
+    public FirestoreDb Db { get; }
 
-    public FirebaseService()
+    public FirebaseService(IOptions<FirebaseSettings> options)
     {
-        var crendetialPath = Path.Combine(AppContext.BaseDirectory, "Config", "firebase-credentials.json");
-        
-        Environment.SetEnvironmentVariable("GOOGLE_APPLICATION_CREDENTIALS", crendetialPath);
-        
-        _firestoreDb = FirestoreDb.Create("web760-g2");
-    }
+        var settings = options.Value;
 
-    public CollectionReference GetCollection(string collectionName)
-    {
-        return _firestoreDb.Collection(collectionName);
+        if (string.IsNullOrWhiteSpace(settings.ProjectId))
+            throw new InvalidOperationException("Falta Firebase:ProjectId en appsettings.json.");
+
+        var credentialsPath = settings.GetFullCredentialsPath();
+        if (!File.Exists(credentialsPath))
+            throw new FileNotFoundException(
+                $"No se encontró el archivo de credenciales de Firebase en '{credentialsPath}'.");
+
+        Db = new FirestoreDbBuilder
+        {
+            ProjectId = settings.ProjectId,
+            CredentialsPath = credentialsPath
+        }.Build();
     }
+    
+    public CollectionReference GetCollection(string collectionName) => Db.Collection(collectionName);
 }
