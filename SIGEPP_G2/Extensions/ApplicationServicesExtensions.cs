@@ -1,6 +1,19 @@
-﻿namespace SIGEPP_G2.Extensions;
+﻿using SIGEPP_G2.Services;
 
-public class ApplicationServicesExtensions
+namespace SIGEPP_G2.Extensions;
+
+
+public static class ApplicationServicesExtensions
+
 {
-    
+  public static IServiceCollection AddAplicationServices(this IServiceCollection Services)
+  {
+    services.AddHttpClient<FirebaseAuthRestClient>();
+    services.AddSingleton<ITokenService, ITokenService>();
+    services.AddScoped<IAuthService, AuthService>();
+
+    return services;
+
+  }
+  
 }

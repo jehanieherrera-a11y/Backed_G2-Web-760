@@ -1,6 +1,19 @@
-﻿namespace SIGEPP_G2.DTOs.Auth;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace SIGEPP_G2.DTOs.Auth;
 
 public class LoginRequest
 {
-    
+    [Required(ErrorMessage = "El correo es obligatorio.")]
+    [EmailAddress(ErrorMessage = "El correo no tiene un formato válido.")]
+    public string Email { get; set; } = string.Empty;
+    [Required(ErrorMessage = "La contraseña es obligatoria.")]
+    public string Password { get; set; } = string.Empty;
+}
+
+public class ForgotPasswordRequest
+{
+    [Required(ErrorMessage = "El correo es obligatorio.")]
+    [EmailAddress(ErrorMessage = "El correo no tiene un formato válido.")]
+    public string Email { get; set; } = string.Empty;
 }
