@@ -26,7 +26,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
-app.UseCors(ServiceCollectionExtensions.CorsPolicyName);
+app.UseCors(SIGEPP_G2.Extensions.ServiceCollectionExtensions.CorsPolicyName);
 app.UseAuthentication();
 app.UseAuthorization();
 
