@@ -10,12 +10,12 @@ public class AuthResponse
 public class UserDto
 {
     public string Id { get; set; } = string.Empty;
-    public string email { get; set; } = string.Empty;
-    public string fullname { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string FullName { get; set; } = string.Empty;
     public string Role { get; set; } = string.Empty;
     public bool  IsActive { get; set; } = true;
     
-    public string? career { get; set; }
+    public string? Career { get; set; }
     public string? AccountNumber { get; set; }
     public bool IsEnabledForInternship { get; set; }
 
