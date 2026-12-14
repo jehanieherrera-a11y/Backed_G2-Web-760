@@ -1,11 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 using SIGEPP_G2.DTOs.Auth;
 using SIGEPP_G2.Extensions;
 using SIGEPP_G2.Services;
-using LoginRequest = SIGEPP_G2.DTOs.Auth.LoginRequest;
-using RegisterRequest = SIGEPP_G2.DTOs.Auth.RegisterRequest;
 
 namespace SIGEPP_G2.Controllers;
 
@@ -38,12 +35,12 @@ public class AuthController(IAuthService authService) : ControllerBase
 
     [HttpPost("refresh")]
     [Authorize]
-    public async Task<IActionResult<AuthResponse>> Refresh() =>
+    public async Task<ActionResult<AuthResponse>> Refresh() => 
         Ok(await authService.RefreshAsync(User.GetUserId()));
 
     [HttpPost("me")]
     [Authorize]
-    public async Task<IActionResult<UserDTo>> Me() =>
+    public async Task<ActionResult<UserDto>> Me() =>
         Ok(await authService.GetCurrentUserAsync(User.GetUserId()));
 
     [HttpPost("logout")]

@@ -13,7 +13,7 @@ public static class AppClaims
 
 public static class ClaimsPrincipalExtensions
 {
-    public static string GetuserId(this ClaimsPrincipal user) => 
+    public static string GetUserId(this ClaimsPrincipal user) => 
         user.FindFirstValue(AppClaims.UserId)
         ?? throw AppException.Unauthorized("Token inválido: No contiene el usuario.");
     
