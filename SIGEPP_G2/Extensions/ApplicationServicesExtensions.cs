@@ -10,8 +10,11 @@ public static class ApplicationServicesExtensions
     services.AddSingleton<ITokenService, ITokenService>();
     services.AddScoped<IAuthService, AuthService>();
 
-    return services;
 
+    services.AddScoped<ICareerService, CareerService>();
+    services.AddScoped<ICompanyService, CompanyService>();
+    services.AddScoped<IStudentService, StudentService>();
+
+    return services;
   }
-  
 }
