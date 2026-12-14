@@ -8,7 +8,7 @@ namespace SIGEPP_G2.Services;
 
 public class AuthService(
     FirebaseAuth firebaseAuth,
-    FirebaseAuthRestClient firebaseAuthRest,
+    FirebaseAuthRestClient firebaseRest,
     FirebaseService firebase,
     ITokenService tokenService,
     IFirestoreRepository<AppUser> users,
