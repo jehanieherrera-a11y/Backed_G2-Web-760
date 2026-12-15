@@ -3,7 +3,7 @@ using SIGEPP_G2.Models;
 
 namespace SIGEPP_G2.DTOs.Companies;
 
-public class CompanyDtos
+public class UpdateCompanyRequest
 {
     [Required, StringLength(150, MinimumLength = 2)]
     public string Name { get; set; } = string.Empty;

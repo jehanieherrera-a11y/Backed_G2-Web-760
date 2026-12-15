@@ -3,7 +3,7 @@ using SIGEPP_G2.Models;
 
 namespace SIGEPP_G2.DTOs.Students;
 
-public class StudentsDtos
+public class UpdateStudentRequest
 {
     [Required, StringLength(120, MinimumLength = 3)]
     public string FullName { get; set; } = string.Empty;
@@ -23,6 +23,7 @@ public class SetEnabledRequest
     public bool Enabled { get; set; }
     
 }
+
 public class StudentDto
 {
     public string Id { get; set; } = string.Empty;
@@ -34,8 +35,8 @@ public class StudentDto
     public bool IsEnabledForInternship { get; set; }
     public bool IsActive { get; set; }
     public DateTime CreatedAt { get; set; }
-
-    public static StudentDto From(AppUser u) => new()
+    
+public static StudentDto From(AppUser u) => new()
     {
         Id = u.Id,
         Email = u.Email,
