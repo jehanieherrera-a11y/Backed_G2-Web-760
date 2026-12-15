@@ -6,8 +6,8 @@ public interface IPositionService
 {
     Task<PositionDto> CreateAsync(string companyId, string userId, SavePositionRequest request);
     Task<List<PositionDto>> GetByCompanyAsync(string companyId, string? status);
-    Task<PositionDto> UpdateAsync(string companyId, string userId, SavePositionRequest request);
-    Task<PositionDto> ClosebyCompanyAsync(string companyId, string userId, string id);
+    Task<PositionDto> UpdateAsync(string companyId, string userId, string id, SavePositionRequest request);
+    Task<PositionDto> CloseByCompanyAsync(string companyId, string userId, string id);
     
     Task<List<PositionDto>> SearchForStudentAsync(string studentId, string? modality, string? location, string? search);
     

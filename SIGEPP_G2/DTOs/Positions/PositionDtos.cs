@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Google.Protobuf.WellKnownTypes;
 using SIGEPP_G2.Models;
 
 namespace SIGEPP_G2.DTOs.Positions;
