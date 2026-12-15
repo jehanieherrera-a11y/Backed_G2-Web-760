@@ -22,7 +22,7 @@ public class PositionsController(IPositionService positionService) : ControllerB
 
     [HttpGet("mine")]
     [Authorize(Roles = AppConstants.Roles.Company)]
-    public async Task<ActionResult<List<PositionsDto>>> GetMine([FromQuery] string? status) =>
+    public async Task<ActionResult<List<PositionDto>>> GetMine([FromQuery] string? status) =>
         Ok(await positionService.GetByCompanyAsync(RequireCompanyId(), status));
 
     [HttpPost]
@@ -41,7 +41,7 @@ public class PositionsController(IPositionService positionService) : ControllerB
     [HttpPost("{id}/close")]
     [Authorize(Roles = AppConstants.Roles.Company)]
     public async Task<ActionResult<PositionDto>> Close(string id) =>
-        Ok(await positionService.CloseByCompanyAsync(RequireCompany(), User.GetUserId(), id));
+        Ok(await positionService.CloseByCompanyAsync(RequireCompanyId(), User.GetUserId(), id));
     
     [HttpGet("{id}")]
     [Authorize]

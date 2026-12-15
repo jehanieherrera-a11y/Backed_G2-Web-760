@@ -14,7 +14,7 @@ namespace SIGEPP_G2.Controllers;
 public class AdminPositionsController(IPositionService positionService) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult<List<PositionDto>> Getall(
+    public async Task<ActionResult<List<PositionDto>>> Getall(
         [FromQuery] string? status,
         [FromQuery] string? career,
         [FromQuery] string? companyId,
@@ -22,18 +22,18 @@ public class AdminPositionsController(IPositionService positionService) : Contro
         Ok(await positionService.GetForAdminAsync(status, career, companyId, view));
 
     [HttpPost("{id}/publish")]
-    public async Task<IActionResult<PositionDto>> Publish(string id) =>
+    public async Task<ActionResult<PositionDto>> Publish(string id) =>
         Ok(await positionService.PublishAsync(id, User.GetUserId()));
     
     [HttpPost("{id}/reject")]
-    public async Task<ActionResult<PositionDto>> Reject(string id, RejectPositionRequets requets) =>
-        Ok(await positionService.RejectAsync(id, requets?.Reason, User.GetUserId()));
+    public async Task<ActionResult<PositionDto>> Reject(string id, RejectPositionRequest requets) =>
+        Ok(await positionService.RejectAsync(id, requets.Reason, User.GetUserId()));
 
     [HttpPost("{id}/suspend")]
     public async Task<ActionResult<PositionDto>> Suspend(string id, PositionActionRequest? request) =>
-        Ok(await positionService.SuspendAsync(id, request?.Commet, User.GetUserId()));
+        Ok(await positionService.SuspendAsync(id, request?.Comment, User.GetUserId()));
     
     [HttpPost("{id}/close")]
-    public async Task<ActionResult<PositionDtos>> Close(string id, PositionActionRequest? request) =>
-        Ok(await positionService.CloseByAdminAsyns(id, request?.Commet, User.GetUserId()));
+    public async Task<ActionResult<PositionDto>> Close(string id, PositionActionRequest? request) =>
+        Ok(await positionService.CloseByAdminAsync(id, request?.Comment, User.GetUserId()));
 }

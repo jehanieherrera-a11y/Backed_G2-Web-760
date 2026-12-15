@@ -8,7 +8,7 @@ namespace SIGEPP_G2.Services;
 public class PositionService(
     IFirestoreRepository<Position> positions,
     IFirestoreRepository<Company> companies,
-    IFirestoreRepository<AppUser> users,    
+    IFirestoreRepository<AppUser> users,
     ICareerService careerService) : IPositionService
 {
     private static readonly string[] ValidStatuses =
