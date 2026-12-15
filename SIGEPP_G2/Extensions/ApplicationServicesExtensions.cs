@@ -15,6 +15,8 @@ public static class ApplicationServicesExtensions
     services.AddScoped<ICompanyService, CompanyService>();
     services.AddScoped<IStudentService, StudentService>();
 
+    services.AddScoped<IPositionService, PositionService>();
+    
     return services;
   }
 }
