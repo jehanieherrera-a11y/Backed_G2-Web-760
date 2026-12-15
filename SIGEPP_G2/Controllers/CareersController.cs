@@ -42,4 +42,3 @@ public class CareersController
         Ok(await careerService.SetActiveAsync(id, request.IsActive));
 }
  
-}
