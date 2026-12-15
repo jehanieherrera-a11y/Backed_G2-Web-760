@@ -11,7 +11,7 @@ namespace SIGEPP_G2.Controllers;
 [ApiController]
 [Route("api/careers")]
 
-public class CareersController
+public class CareersController(ICareerService careerService) : ControllerBase
 {
     [HttpGet]
     [AllowAnonymous]
@@ -42,4 +42,3 @@ public class CareersController
         Ok(await careerService.SetActiveAsync(id, request.IsActive));
 }
  
-}
