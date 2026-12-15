@@ -11,7 +11,7 @@ namespace SIGEPP_G2.Controllers;
 [ApiController]
 [Route("api/careers")]
 
-public class CareersController
+public class CareersController(ICareerService careerService) : ControllerBase
 {
     [HttpGet]
     [AllowAnonymous]
