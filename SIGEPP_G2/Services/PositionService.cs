@@ -6,9 +6,12 @@ using SIGEPP_G2.Models;
 namespace SIGEPP_G2.Services;
 
 public class PositionService(
+    FirebaseService firebase,
     IFirestoreRepository<Position> positions,
     IFirestoreRepository<Company> companies,
     IFirestoreRepository<AppUser> users,
+    IFirestoreRepository<JobApplication> applications,
+    INotificationService notifications,
     ICareerService careerService) : IPositionService
 {
     private static readonly string[] ValidStatuses =
@@ -42,6 +45,7 @@ public class PositionService(
             DurationWeeks = request.DurationWeeks,
             Functions = request.Functions.Trim()
         };
+        
         SetStatus(position, AppConstants.PositionStatus.InReview, userId, "Plaza enviada a revisión");
 
         position.Id = await positions.AddAsync(position);
@@ -266,7 +270,27 @@ public class PositionService(
         await positions.SetAsync(id, position);
         return PositionDto.From(position);
     }
-    
+
+    private async Task SaveClosedPositionAsync(Position position)
+    {   
+        var batch = firebase.Db.StartBatch();
+        batch.Set(positions.DocumentRef(position.Id), position);
+
+        var related = await applications.QueryAsync(c => c.WhereEqualTo("PositionId", position.Id));
+        foreach (var app in related.Where(a => AppConstants.ApplicationStatus.Active.Contains(a.Status)))
+        {
+            ApplicationStatusHelper.Apply(app, AppConstants.ApplicationStatus.Cancelled, "system", "La plaza fue cerrada");
+            batch.Set(applications.DocumentRef(app.Id), app);
+
+            notifications.AddTo(batch, app.StudentId, AppConstants.NotificationType.ApplicationStatusChanged,
+                "Postulación cancelada",
+                $"La plaza '{position.Title}' de {position.CompanyName} fue cerrada y tu postulación se canceló.",
+                app.Id);
+        }
+
+        await batch.CommitAsync();
+    }
+        
     private static void SetStatus(Position position, string status, string userId, string? comment)
     {
         var now = DateTime.UtcNow;
