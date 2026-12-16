@@ -28,6 +28,11 @@ public static class ApplicationServicesExtensions
     services.AddScoped<INotificationService, NotificationService>();
     services.AddScoped<IApplicationService, ApplicationService>();
     
+    // modulo prácticas
+    services.AddSingleton<ICertificateService, CertificateService>();
+    services.AddScoped<IInternshipService, InternshipService>();
+    services.AddScoped<ILogEntryService, LogEntryService>();
+    
     return services;
   }
 }

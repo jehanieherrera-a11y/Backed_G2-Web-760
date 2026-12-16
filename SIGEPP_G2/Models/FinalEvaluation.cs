@@ -9,4 +9,5 @@ public class FinalEvaluation
   [FirestoreProperty] public string Comments { get; set; } = string.Empty;
   [FirestoreProperty] public string EvaluatedBy { get; set; } = string.Empty;
   [FirestoreProperty] public DateTime EvaluatedAt { get; set; } = DateTime.UtcNow;
+  
 }
