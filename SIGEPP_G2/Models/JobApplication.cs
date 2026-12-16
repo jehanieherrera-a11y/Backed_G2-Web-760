@@ -13,6 +13,7 @@ public class JobApplication
   [FirestoreProperty] public string PositionId { get; set; } = string.Empty;
   [FirestoreProperty] public string PositionTitle { get; set; } = string.Empty;
   [FirestoreProperty] public string CompanyId { get; set; } = string.Empty;
+  [FirestoreProperty] public string CompanyName { get; set; } = string.Empty;
   [FirestoreProperty] public string Status { get; set; } = AppConstants.ApplicationStatus.Sent;
   [FirestoreProperty] public List<StatusChange> StatusHistory { get; set; } = new();
 
