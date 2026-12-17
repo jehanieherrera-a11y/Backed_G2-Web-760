@@ -33,6 +33,11 @@ public static class ApplicationServicesExtensions
     services.AddScoped<IInternshipService, InternshipService>();
     services.AddScoped<ILogEntryService, LogEntryService>();
     
+    //modulo reportes 
+    services.AddMemoryCache();
+    services.AddScoped<IReportService, ReportService>();
+
+    
     return services;
   }
 }
