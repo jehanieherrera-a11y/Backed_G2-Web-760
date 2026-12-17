@@ -2,7 +2,7 @@
 
 namespace SIGEPP_G2.Services;
 
-public class IReportService
+public interface IReportService
 {
     Task<DashboardReport> GetDashboardAsync(ReportFilter filter);
     Task<SummaryReport> GetSummaryAsync(ReportFilter filter);
@@ -12,5 +12,4 @@ public class IReportService
     Task<TrendReport> GetTrendsAsync(ReportFilter filter);
     Task<List<PlacementRow>> GetPlacementByCareerAsync(ReportFilter filter);
     Task<List<CompanyRow>> GetCompaniesAsync(ReportFilter filter);
-}
 }
