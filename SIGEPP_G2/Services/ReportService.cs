@@ -9,19 +9,15 @@ using PosStatus = SIGEPP_G2.Constants.AppConstants.PositionStatus;
 
 namespace SIGEPP_G2.Services;
 
-public class ReportService
-{
+public class ReportService(
     IMemoryCache cache,
-        IFirestoreRepository<Position> positions,  
-
+    IFirestoreRepository<Position> positions,  
     IFirestoreRepository<JobApplication> applications,
-        IFirestoreRepository<Internship> internships,
-
+    IFirestoreRepository<Internship> internships,
     IFirestoreRepository<AppUser> users,
-        IFirestoreRepository<Career> careers,
+    IFirestoreRepository<Career> careers,
     IFirestoreRepository<Company> companies) : IReportService
-    {
-
+{       
     private const string CacheKey = "reports:dataset";
     private static readonly TimeSpan CacheDuration = TimeSpan.FromSeconds(10);
 
@@ -156,7 +152,7 @@ public class ReportService
             Companies = BuildCompanies(scope)
         };
     }
-}
+
  private static SummaryReport BuildSummary(Scope s)
     {
         var d = s.Data;
@@ -468,4 +464,4 @@ public class ReportService
 
     private static DateTime Next(DateTime bucket, bool month) =>
         month ? bucket.AddMonths(1) : bucket.AddDays(7);
-    }
+}
