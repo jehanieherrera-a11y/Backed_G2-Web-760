@@ -9,7 +9,7 @@ public static class ApplicationServicesExtensions
   {
     //modulo autenticacion
     services.AddHttpClient<FirebaseAuthRestClient>();
-    services.AddSingleton<ITokenService, ITokenService>();
+    services.AddSingleton<ITokenService, TokenService>();
     services.AddScoped<IAuthService, AuthService>();
 
     //modulo admin
@@ -21,10 +21,7 @@ public static class ApplicationServicesExtensions
     services.AddScoped<IPositionService, PositionService>();
     
     //modulo postulaciones
-    services.AddHttpContextAccessor();
-    services.AddOptions<StorageSettings>().BindConfiguration(StorageSettings.SectionName);
-    services.AddSingleton<LocalStorageService>();
-    services.AddSingleton<IStorageService>(sp => sp.GetRequiredService<LocalStorageService>());
+    services.AddSingleton<IStorageService, StorageService>();
     services.AddScoped<INotificationService, NotificationService>();
     services.AddScoped<IApplicationService, ApplicationService>();
     
