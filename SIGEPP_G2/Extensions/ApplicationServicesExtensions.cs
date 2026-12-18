@@ -5,7 +5,7 @@ namespace SIGEPP_G2.Extensions;
 
 public static class ApplicationServicesExtensions
 {
-  public static IServiceCollection AddAplicationServices(this IServiceCollection services)
+  public static IServiceCollection AddApplicationServices(this IServiceCollection services)
   {
     //modulo autenticacion
     services.AddHttpClient<FirebaseAuthRestClient>();
