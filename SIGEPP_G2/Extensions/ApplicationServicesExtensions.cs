@@ -21,7 +21,9 @@ public static class ApplicationServicesExtensions
     services.AddScoped<IPositionService, PositionService>();
     
     //modulo postulaciones
-    services.AddSingleton<IStorageService, StorageService>();
+    services.AddHttpContextAccessor();
+    services.AddSingleton<LocalStorageService>();
+    services.AddSingleton<IStorageService>(sp => sp.GetRequiredService<LocalStorageService>());
     services.AddScoped<INotificationService, NotificationService>();
     services.AddScoped<IApplicationService, ApplicationService>();
     
