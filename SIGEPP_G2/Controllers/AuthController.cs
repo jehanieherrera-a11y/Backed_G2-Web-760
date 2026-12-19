@@ -19,6 +19,15 @@ public class AuthController(IAuthService authService) : ControllerBase
         return StatusCode(StatusCodes.Status201Created, result);
     }
     
+    [HttpPost("register-company")]
+    [AllowAnonymous]
+
+    public async Task<IActionResult> RegisterCompany(RegisterCompanyRequest request)
+    {
+        var result = await authService.RegisterCompanyAsync(request);
+        return StatusCode(StatusCodes.Status201Created, result);
+    }
+    
     [HttpPost("login")]
     [AllowAnonymous]
     

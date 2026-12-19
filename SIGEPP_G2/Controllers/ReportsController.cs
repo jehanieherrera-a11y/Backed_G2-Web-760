@@ -11,10 +11,10 @@ namespace SIGEPP_G2.Controllers;
 [Authorize(Roles = AppConstants.Roles.Admin)]
 
     
-public class ReportsController(IReportService reportService) : 
-    ControllerBase
+public class ReportsController(IReportService reportService) : ControllerBase
 {
-    [HttpGet("dashboard")]DashboardReport>> Dashboard([FromQuery] ReportFilter filter) =>
+    [HttpGet("dashboard")]
+    public async Task<ActionResult<DashboardReport>> Dashboard([FromQuery] ReportFilter filter) =>
         Ok(await reportService.GetDashboardAsync(filter));
     
     [HttpGet("summary")]

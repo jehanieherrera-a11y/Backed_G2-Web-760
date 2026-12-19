@@ -23,7 +23,7 @@ public class PositionsSummary
     public int Rejected { get; set; }
     public int Occupied { get; set; }
     public int Vacant { get; set; }
-    public int WithouthApplicants { get; set; }
+    public int WithoutApplicants { get; set; }
 }
 public class SlotsSummary
 {

@@ -14,6 +14,7 @@ builder.Services.AddFirebase(builder.Configuration);
 builder.Services.AddRepositories();
 builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddCorsPolicy(builder.Configuration);
+builder.Services.AddApplicationServices();
 
 //Singleton
 var app = builder.Build();
