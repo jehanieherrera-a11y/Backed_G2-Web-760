@@ -15,11 +15,11 @@ public class NotificationsController(INotificationService notificationService) :
     public async Task<ActionResult<List<NotificationDto>>> GetMine([FromQuery] bool unreadOnly = false) =>
         Ok(await notificationService.GetMineAsync(User.GetUserId(), unreadOnly));
     
-    [HttpGet("{unread-count}")]
+    [HttpGet("unread-count")]
     public async Task<IActionResult> UnreadCount() =>
         Ok(new { count = await notificationService.CountUnreadAsync(User.GetUserId()) });
 
-    [HttpPost("{id}/unread}")]
+    [HttpPost("{id}/read")]
     public async Task<IActionResult> MarkAsRead(string id)
     {
         await notificationService.MarkAsReadAsync(User.GetUserId(), id);
