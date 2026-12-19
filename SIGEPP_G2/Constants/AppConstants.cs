@@ -4,9 +4,9 @@ public static class AppConstants
 {
     public static class Roles
     {
-        public const string Admin = "Admin";
-        public const string Company = "Empresa";
-        public const string Student = "Estudiante";
+        public const string Admin = "admin";
+        public const string Company = "empresa";
+        public const string Student = "estudiante";
         
         public const string AdminOrCompany = Admin + "," + Company;
     }
